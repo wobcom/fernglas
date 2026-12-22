@@ -140,6 +140,10 @@ impl BgpDumper {
 
                                 Ok(Some(msgupdate))
                             }
+                            zettabgp::message::BgpMessageType::Routerefresh => {
+                                warn!("BGP route refresh message received despite not negotiated the route refresh capability");
+                                return Ok(None);
+                            }
                         }
                     }
                 }),
