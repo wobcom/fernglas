@@ -23,7 +23,7 @@ jobs:
         name: wobcom-public
         authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
     - run: 'nix build .#${{ matrix.packageset }}.fernglas -vL'
-    - uses: actions/upload-artifact@v4
+    - uses: actions/upload-artifact@v7.0.2
       with:
         name: '${{ matrix.packageset }}.fernglas'
         path: result/bin/fernglas
